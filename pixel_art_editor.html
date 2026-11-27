@@ -1201,6 +1201,16 @@
     favicon.href = appIcon.src;
 
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      // 古い SW が表示したページを、新しい SW に切り替わったら最新版で読み直す。
+      // 作品は保存されないため、まだ何も編集していないときだけ読み直す（初回インストール時も除く）
+      if (navigator.serviceWorker.controller) {
+        let reloadedForUpdate = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (reloadedForUpdate || history.length > 0 || redoHistory.length > 0) return;
+          reloadedForUpdate = true;
+          location.reload();
+        });
+      }
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("service-worker.js").catch(() => {});
       });

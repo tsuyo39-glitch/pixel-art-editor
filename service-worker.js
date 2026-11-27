@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixel-art-editor-v6";
+const CACHE_NAME = "pixel-art-editor-v7";
 const APP_ASSETS = [
   "./",
   "index.html",
@@ -40,7 +40,8 @@ self.addEventListener("fetch", (event) => {
   const isHtmlRequest = event.request.mode === "navigate" || requestUrl.pathname.endsWith(".html") || requestUrl.pathname.endsWith("/");
   if (isHtmlRequest) {
     event.respondWith(
-      fetch(event.request).then((response) => {
+      // GitHub Pages は max-age=600 を返すため、HTTP キャッシュの古い HTML を掴まないよう毎回再検証する
+      fetch(event.request, { cache: "no-cache" }).then((response) => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
