@@ -199,7 +199,7 @@
     }
 
     #canvas {
-      width: min(72vmin, 720px, 100%);
+      width: min(72vmin, 720px, 100%, calc(100vh - 220px));
       height: auto;
       max-width: 100%;
       max-height: calc(100vh - 220px);
@@ -704,7 +704,7 @@
       }
 
       #canvas {
-        width: min(94vw, 640px, 100%);
+        width: min(94vw, 640px, 100%, 58vh);
         height: auto;
         max-height: 58vh;
       }
@@ -781,7 +781,7 @@
       }
 
       #canvas {
-        width: min(96vw, 100%);
+        width: min(96vw, 100%, 54vh);
         max-height: 54vh;
       }
 
@@ -2653,8 +2653,14 @@
 
       ctx.clearRect(0, 0, displaySize, displaySize);
       drawChecker(ctx, displaySize, displaySize, Math.max(8, cell));
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#f4f4f4";
       ctx.fillRect(offsetX, offsetY, cell * width, cell * height);
+      ctx.fillStyle = "#e8e8e8";
+      for (let y = 0; y < height; y += 1) {
+        for (let x = (y % 2); x < width; x += 2) {
+          ctx.fillRect(offsetX + x * cell, offsetY + y * cell, cell, cell);
+        }
+      }
 
       drawVisibleLayers(ctx, cell, offsetX, offsetY);
 
