@@ -3103,6 +3103,11 @@
 
     canvas.addEventListener("pointerdown", async (event) => {
       event.preventDefault();
+      // preventDefault でフォーカス移動も止まるため、入力欄にフォーカスが残ると ⌘Z / Ctrl+Z が入力欄に取られる
+      const focused = document.activeElement;
+      if (focused && focused !== document.body && focused.matches("input, textarea, select, [contenteditable='true']")) {
+        focused.blur();
+      }
       canvas.setPointerCapture(event.pointerId);
       const cell = cellFromEvent(event);
       drawing = true;
